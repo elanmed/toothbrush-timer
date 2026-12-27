@@ -1,0 +1,9 @@
+build/
+node_modules/
+*.pbw
+pebble-logs.txt
+.pebble-logs.pid
+screenshot_*.png
+preview_*.gif
+.lock-waf*_build
+tags
