@@ -9,13 +9,16 @@
     "logs": "pebble logs --emulator emery",
     "screenshot": "pebble screenshot --no-open --emulator emery screenshot_emery.png",
     "kill": "pebble kill",
-    "wipe": "pebble wipe"
+    "wipe": "pebble wipe",
+    "lint": "eslint .",
+    "prettier-format": "./scripts/prettier.sh write",
+    "prettier-check": "./scripts/prettier.sh check",
+    "pre-push": "npm run lint && npm run prettier-check"
   },
   "keywords": [
     "pebble-app"
   ],
   "private": true,
-  "dependencies": {},
   "pebble": {
     "displayName": "Toothbrush Timer",
     "uuid": "abd6bb36-43a0-4c63-a580-d681e7f7919c",
@@ -59,5 +62,11 @@
         }
       ]
     }
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.17.0",
+    "globals": "^17.15.1",
+    "prettier": "^3.10.3"
   }
 }

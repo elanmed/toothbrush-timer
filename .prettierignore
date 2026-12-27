@@ -1,0 +1,4 @@
+deps/
+build/
+.lasso/
+node_modules/
