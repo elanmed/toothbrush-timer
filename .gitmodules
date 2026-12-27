@@ -1,0 +1,6 @@
+[submodule "deps/toothbrush-timer-v1"]
+	path = deps/toothbrush-timer-v1
+	url = https://github.com/elanmed/toothbrush-timer-v1
+[submodule "deps/pebble-watchface-agent-skill"]
+	path = deps/pebble-watchface-agent-skill
+	url = https://github.com/coredevices/pebble-watchface-agent-skill.git
