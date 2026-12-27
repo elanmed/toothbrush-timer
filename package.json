@@ -1,0 +1,63 @@
+{
+  "name": "toothbrush-timer",
+  "author": "elanmed",
+  "version": "1.0.0",
+  "scripts": {
+    "build": "pebble build",
+    "install": "pebble install --emulator emery",
+    "start": "pebble build && pebble install --emulator emery",
+    "logs": "pebble logs --emulator emery",
+    "screenshot": "pebble screenshot --no-open --emulator emery screenshot_emery.png",
+    "kill": "pebble kill",
+    "wipe": "pebble wipe"
+  },
+  "keywords": [
+    "pebble-app"
+  ],
+  "private": true,
+  "dependencies": {},
+  "pebble": {
+    "displayName": "Toothbrush Timer",
+    "uuid": "abd6bb36-43a0-4c63-a580-d681e7f7919c",
+    "projectType": "moddable",
+    "sdkVersion": "3",
+    "enableMultiJS": true,
+    "targetPlatforms": [
+      "emery"
+    ],
+    "watchapp": {
+      "watchface": false
+    },
+    "messageKeys": [],
+    "resources": {
+      "media": [
+        {
+          "type": "bitmap",
+          "name": "IMAGE_PLAY",
+          "file": "images/play.png"
+        },
+        {
+          "type": "bitmap",
+          "name": "IMAGE_PAUSE",
+          "file": "images/pause.png"
+        },
+        {
+          "type": "bitmap",
+          "name": "IMAGE_RESET",
+          "file": "images/reset.png"
+        },
+        {
+          "type": "bitmap",
+          "name": "IMAGE_TOGGLE",
+          "file": "images/toggle.png"
+        },
+        {
+          "type": "bitmap",
+          "name": "IMAGE_LOGO",
+          "file": "images/logo.png",
+          "menuIcon": true
+        }
+      ]
+    }
+  }
+}
