@@ -19,3 +19,7 @@ _Avoid_: finished, done, paused at zero
 **Timer state**:
 One of `paused`, `playing`, or **Expired**.
 _Avoid_: status, mode
+
+**Auto-advance**:
+The transition from **Expired** to the next **Phase**, 4.2 seconds after expiry.
+_Avoid_: advance, next phase, swap
