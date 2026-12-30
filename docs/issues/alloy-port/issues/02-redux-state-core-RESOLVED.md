@@ -34,3 +34,6 @@ The core lives in one module rather than the six the spec originally listed
 (`constants`, `actions`, `reducer`, `selectors`, `rehydrate`, `store`): the app
 is small enough that one dependency-free file reads better than six thin ones, and it drops the module-to-module plumbing. `state` is the manifest
 name; `effects` keeps its own module, and `main` stays as before.
+
+The core was later merged into `src/embeddedjs/main.js` alongside the effects
+and the view — see ticket 04's comments.

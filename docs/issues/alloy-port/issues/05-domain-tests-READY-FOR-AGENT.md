@@ -1,7 +1,8 @@
-# Add Node tests for the domain modules
+# Add Node tests for the pure core
 
-`node --test` suites over the pure modules (a small loader maps the bare module
-specifiers used by the Moddable manifest to `src/embeddedjs/`):
+`node --test` suites over the pure core in `src/embeddedjs/main.js` (a small
+loader stubs the Piu globals and `pebble/*` modules so `main.js` can be
+imported in Node):
 
 - reducer: play/pause, ignore-while-busy guards, toggle vs reset, expiry from
   tick and from wakeup, expiry when pausing at zero, both auto-advance branches.

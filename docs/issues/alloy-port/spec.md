@@ -24,10 +24,10 @@ scheduling, persisted state.
   Physical buttons still come from `pebble/button`.
 - **Redux layer**: a minimal store (`createStore(reducer, preloadedState)` with
   `getState`/`dispatch`/`subscribe`). The pure core — constants, actions,
-  reducer, selectors, rehydrate, store — lives in one manifest-registered
-  module, `state`, since the app is small enough that the split modules cost
-  more than they buy; `effects` stays its own module. The view subscribes and
-  re-renders on every state change.
+  reducer, selectors, rehydrate, store — lives in `src/embeddedjs/main.js`,
+  the single manifest-registered module, alongside the effects and the view,
+  since the app is small enough that split modules cost more than they buy.
+  The view subscribes and re-renders on every state change.
 - **Phase is explicit**: `phase: "brush" | "wait"`; the duration is derived from
   it (v1 inferred the phase from `duration_sec`).
 - **Time model**: `remainingSec` is derived from `endEpochMs` while playing;
@@ -37,14 +37,15 @@ scheduling, persisted state.
   replacing v1's "paused with remaining 0".
 - **Buttons dispatch intents**: `upPressed` / `downPressed`; the reducer owns
   both the ignore-while-busy guard and the toggle-vs-reset / play-vs-pause branch.
-- **Effects are action-keyed**: `effects.js` subscribes to the store and reacts to
-  action types and state transitions — wakeup schedule/cancel, the two vibe
-  patterns, the 4.2s auto-advance timer, the `secondchange` subscription, and
-  the `localStorage` write. The wakeup id lives in effects, not in redux state.
+- **Effects are action-keyed**: the effects code in `main.js` subscribes to the
+  store and reacts to action types and state transitions — wakeup
+  schedule/cancel, the two vibe patterns, the 4.2s auto-advance timer, the
+  `secondchange` subscription, and the `localStorage` write. The wakeup id
+  lives in effects, not in redux state.
 - **Relaunch**: a pure `rehydrate(saved, now)` resumes an in-flight timer from
   `endEpochMs`, clamps an elapsed one to **Expired**, and restores paused state.
   Additions beyond v1: a rehydrated **Expired** state re-arms the auto-advance
   so the app is not stuck with hidden icons.
-- **Tests**: Node-testable domain modules (`node --test`), covering the reducer,
+- **Tests**: Node-testable pure core (`node --test`), covering the reducer,
   selectors, rehydrate, and store.
 - **Vocabulary**: see `GLOSSARY.md` (Brush phase, Wait phase, Expired, Timer state).
