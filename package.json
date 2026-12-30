@@ -13,12 +13,14 @@
     "lint": "eslint .",
     "prettier-format": "./scripts/prettier.sh write",
     "prettier-check": "./scripts/prettier.sh check",
-    "pre-push": "npm run lint && npm run prettier-check"
+    "test": "node --test \"test/**/*.test.js\"",
+    "pre-push": "npm run lint && npm run prettier-check && npm test"
   },
   "keywords": [
     "pebble-app"
   ],
   "private": true,
+  "type": "module",
   "pebble": {
     "displayName": "Toothbrush Timer",
     "uuid": "abd6bb36-43a0-4c63-a580-d681e7f7919c",
