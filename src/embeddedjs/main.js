@@ -46,6 +46,10 @@ export const AUTO_ADVANCE = "autoAdvance";
 /** Key the state record is persisted under in `localStorage`. */
 export const STORAGE_KEY = "state";
 
+// Exit reason telling Pebble the app completed its action, so the watchface
+// shows instead of the launcher.
+export const APP_EXIT_ACTION_PERFORMED_SUCCESSFULLY = 1;
+
 /** @typedef {"brush" | "wait"} Phase */
 /** @typedef {"paused" | "playing" | "expired"} TimerState */
 
@@ -703,9 +707,10 @@ function handleTransition(state, previous) {
 /**
  * Runs the effects keyed to the action that caused a store update.
  * @param {State} state - the new state record.
+ * @param {State} previous - the state record it replaced.
  * @param {Action} action - the action that caused the update.
  */
-function handleAction(state, action) {
+function handleAction(state, previous, action) {
   if (action.type === SECOND_ELAPSED && quadrantCue(state, action.now)) {
     Vibes.pattern(TIGHT_TRIPLE_PATTERN);
   }
@@ -718,6 +723,12 @@ function handleAction(state, action) {
       scheduleWakeup(state);
     }
   }
+  if (
+    action.type === AUTO_ADVANCE &&
+    previous.timerState === TIMER_STATE.EXPIRED
+  ) {
+    watch.exit(APP_EXIT_ACTION_PERFORMED_SUCCESSFULLY);
+  }
 }
 
 /**
@@ -729,7 +740,7 @@ function handleAction(state, action) {
 function handleStoreUpdate(state, previous, action) {
   persist(state, previous);
   handleTransition(state, previous);
-  handleAction(state, action);
+  handleAction(state, previous, action);
 }
 
 /**
