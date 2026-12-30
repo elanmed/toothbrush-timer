@@ -2,12 +2,7 @@
   "include": ["$(MODDABLE)/examples/manifest_mod.json"],
   "modules": {
     "main": "./main",
-    "store": "./store",
-    "reducer": "./reducer",
-    "actions": "./actions",
-    "selectors": "./selectors",
-    "rehydrate": "./rehydrate",
-    "effects": "./effects",
-    "constants": "./constants"
+    "state": "./state",
+    "effects": "./effects"
   }
 }

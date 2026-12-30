@@ -23,9 +23,11 @@ scheduling, persisted state.
   a bottom-anchored `Content` for the yellow fill, sidebar as a `Content`.
   Physical buttons still come from `pebble/button`.
 - **Redux layer**: a minimal store (`createStore(reducer, preloadedState)` with
-  `getState`/`dispatch`/`subscribe`) in its own manifest-registered modules:
-  `constants`, `actions`, `reducer`, `selectors`, `rehydrate`, `store`,
-  `effects`. The view subscribes and re-renders on every state change.
+  `getState`/`dispatch`/`subscribe`). The pure core — constants, actions,
+  reducer, selectors, rehydrate, store — lives in one manifest-registered
+  module, `state`, since the app is small enough that the split modules cost
+  more than they buy; `effects` stays its own module. The view subscribes and
+  re-renders on every state change.
 - **Phase is explicit**: `phase: "brush" | "wait"`; the duration is derived from
   it (v1 inferred the phase from `duration_sec`).
 - **Time model**: `remainingSec` is derived from `endEpochMs` while playing;
