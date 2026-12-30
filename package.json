@@ -4,8 +4,8 @@
   "version": "1.0.0",
   "scripts": {
     "build": "pebble build",
-    "install": "pebble install --emulator emery",
-    "start": "pebble build && pebble install --emulator emery",
+    "emulator-install": "pebble install --emulator emery",
+    "start": "pebble build && npm run emulator-install",
     "logs": "pebble logs --emulator emery",
     "screenshot": "pebble screenshot --no-open --emulator emery screenshot_emery.png",
     "kill": "pebble kill",
