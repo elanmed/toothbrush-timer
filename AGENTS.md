@@ -16,4 +16,4 @@ Single-context: `GLOSSARY.md` and `docs/adr/` at the repo root. See `docs/agents
 
 ## Code style
 
-- Every function gets a JSDoc block: a one-line summary, then `@param` for each parameter (type and units) and `@returns` when it returns a value. Types that repeat get a `@typedef`.
+- Every function gets a JSDoc block: a one-line summary, then `@param` for each parameter (type and units) and `@returns` when it returns a value. Repeating data structures get a `@typedef`. Constants do not get JSDoc.
