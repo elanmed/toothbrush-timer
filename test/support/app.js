@@ -30,6 +30,8 @@ globalThis.Application = PiuObject;
 
 globalThis.Content = PiuObject;
 
+globalThis.Container = PiuObject;
+
 globalThis.Label = PiuObject;
 
 globalThis.Skin = PiuObject;

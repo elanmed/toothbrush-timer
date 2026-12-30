@@ -834,7 +834,7 @@ const durationLabel = new Label(null, {
   }),
 });
 
-const sidebar = new Content(null, {
+const sidebar = new Container(null, {
   right: 0,
   top: 0,
   width: SIDEBAR_WIDTH,
