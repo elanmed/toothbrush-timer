@@ -23,7 +23,7 @@
   "type": "module",
   "pebble": {
     "displayName": "Toothbrush Timer",
-    "uuid": "abd6bb36-43a0-4c63-a580-d681e7f7919c",
+    "uuid": "0e49e1c8-74f8-4bd1-88fc-dc1eb4e14aa7",
     "projectType": "moddable",
     "sdkVersion": "3",
     "enableMultiJS": true,
