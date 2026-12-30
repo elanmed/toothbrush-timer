@@ -14,3 +14,11 @@ state transition:
   wakeup id in its own `wakeupId` key, outside redux state.
 - `start()` re-arms ticking/wakeup when rehydrated as playing, and re-arms the
   auto-advance when rehydrated as **Expired**.
+
+## Comments
+
+The effects layer landed in `src/embeddedjs/main.js` rather than a separate
+`effects.js`: per the user's request the `state` and `effects` modules were
+merged into `main`, leaving `main` as the only manifest module. `wakeupFired`
+also re-arms the next wakeup while still playing, so the 90/60/30 chain keeps
+firing after a wakeup launch, matching v1's `play_timer()`.
