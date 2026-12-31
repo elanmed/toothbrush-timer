@@ -1,7 +1,7 @@
 {
   "name": "toothbrush-timer",
   "author": "elanmed",
-  "version": "0.0.3",
+  "version": "0.0.4",
   "scripts": {
     "build": "pebble build",
     "emulator-install": "pebble install --emulator emery",
