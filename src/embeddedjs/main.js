@@ -690,7 +690,11 @@ function armState(state) {
 function handleTransition(state, previous) {
   const wasPlaying = previous.timerState === TIMER_STATE.PLAYING;
   if (wasPlaying && state.timerState !== TIMER_STATE.PLAYING) {
-    stopTicking();
+    // Leave the tick running while **Expired**: clearing it from inside the
+    // tick callback clears the timer the pebble/global module then reschedules.
+    if (state.timerState === TIMER_STATE.PAUSED) {
+      stopTicking();
+    }
     cancelWakeup();
   }
   if (
